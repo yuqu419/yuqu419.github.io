@@ -1675,16 +1675,95 @@ body {
 }
 
 .about-editorial .about-education li {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.85rem;
-  padding-block: 0.85rem;
   border-bottom: 1px solid var(--about-line);
 }
 
 .about-editorial .about-education li:last-child {
   border-bottom: 0;
+}
+
+.about-editorial .about-school-link {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 5.35rem;
+  padding-block: 0.8rem;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 0.7rem;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.about-editorial .about-school-link:hover,
+.about-editorial .about-school-link:focus-visible {
+  background: light-dark(rgba(73, 111, 158, 0.025), rgba(165, 214, 242, 0.035));
+}
+
+.about-editorial .about-school-link:focus-visible {
+  outline: 2px solid light-dark(rgba(73, 111, 158, 0.36), rgba(165, 214, 242, 0.42));
+  outline-offset: 4px;
+}
+
+.about-editorial .about-school-identity {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 3.75rem;
+}
+
+.about-editorial .about-school-identity > span {
+  position: relative;
+  z-index: 2;
+  padding-inline-end: 6.4rem;
+}
+
+.about-editorial .about-school-badge {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: clamp(0.1rem, 5vw, 2.75rem);
+  top: 50%;
+  width: 5.6rem;
+  height: 5.6rem;
+  object-fit: contain;
+  opacity: 0.1;
+  filter: grayscale(22%) saturate(72%);
+  transform: translateY(-50%) rotate(-3deg);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-editorial .about-school-badge--uestc {
+  opacity: 0.095;
+  filter: grayscale(38%) saturate(62%);
+  transform: translateY(-50%) rotate(2deg);
+}
+
+.about-editorial .about-school-badge--njlz {
+  opacity: 0.14;
+  filter: grayscale(10%) saturate(68%);
+  transform: translateY(-50%) rotate(-2deg);
+}
+
+.about-editorial .about-school-link:hover .about-school-badge,
+.about-editorial .about-school-link:focus-visible .about-school-badge {
+  opacity: 0.17;
+  transform: translateY(-50%) rotate(0deg) scale(1.025);
+}
+
+.about-editorial .about-school-arrow {
+  display: inline-block;
+  margin-left: 0.22rem;
+  transition: transform 0.25s ease;
+}
+
+.about-editorial .about-school-link:hover .about-school-arrow,
+.about-editorial .about-school-link:focus-visible .about-school-arrow {
+  transform: translate(2px, -2px);
 }
 
 .about-editorial .about-education-period,
@@ -1769,11 +1848,21 @@ body {
   .about-editorial .about-focus-index {
     margin-bottom: 0.45rem;
   }
-  .about-editorial .about-education li {
-    grid-template-columns: 3rem minmax(0, 1fr);
+  .about-editorial .about-school-link {
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+    gap: 0.55rem;
+    min-height: 5.1rem;
   }
   .about-editorial .about-education-status {
     grid-column: 2;
+  }
+  .about-editorial .about-school-badge {
+    inset-inline-end: -0.15rem;
+    width: 4.6rem;
+    height: 4.6rem;
+  }
+  .about-editorial .about-school-identity > span {
+    padding-inline-end: 4.7rem;
   }
   .page.single.special.about-page .content .about-contact-card {
     align-items: flex-start;

@@ -51,19 +51,30 @@ subtitle: 记录学习过程，也记录理解如何逐渐形成。
     </div>
     <ol class="about-education">
       <li>
-        <span class="about-education-period">现在</span>
-        <div>
-          <h3>电子科技大学</h3>
-          <p>软件工程</p>
-        </div>
-        <span class="about-education-status">本科在读</span>
+        <a class="about-school-link" href="https://www.uestc.edu.cn/" target="_blank" rel="noopener noreferrer" aria-label="访问电子科技大学官网">
+          <span class="about-education-period">现在</span>
+          <span class="about-school-identity">
+            <img class="about-school-badge about-school-badge--uestc" src="/images/school/uestc.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <span>
+              <h3>电子科技大学</h3>
+              <p>软件工程</p>
+            </span>
+          </span>
+          <span class="about-education-status">本科在读 <span class="about-school-arrow" aria-hidden="true">↗</span></span>
+        </a>
       </li>
       <li>
-        <span class="about-education-period">此前</span>
-        <div>
-          <h3>内江六中</h3>
-          <p>高中</p>
-        </div>
+        <a class="about-school-link" href="http://www.njlz.net/" target="_blank" rel="noopener noreferrer" aria-label="访问四川省内江市第六中学官网">
+          <span class="about-education-period">此前</span>
+          <span class="about-school-identity">
+            <img class="about-school-badge about-school-badge--njlz" src="/images/school/njlz.png" alt="内江六中校徽" loading="lazy" decoding="async">
+            <span>
+              <h3>内江六中</h3>
+              <p>高中</p>
+            </span>
+          </span>
+          <span class="about-education-status">学校官网 <span class="about-school-arrow" aria-hidden="true">↗</span></span>
+        </a>
       </li>
     </ol>
   </section>
