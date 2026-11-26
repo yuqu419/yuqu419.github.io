@@ -573,10 +573,9 @@ b: .long 10
   <a href="#%e5%b1%80%e9%83%a8%e5%8f%98%e9%87%8f%e6%95%b0%e7%bb%84" class="heading-mark"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a>
 </h4><p>相较于全部变量数组，局部变量数组更加常用，也更复杂</p>
 <p>所谓局部变量，默认是存储在栈上的变量，其访问格式为：</p>
-<p>$$
-offset(base, index, scale) = base + index * scale + offset
-$$</p>
-<p><strong>其中 <code>base</code> 必须为寄存器，<code>index</code> 必须为通用寄存器（不能为 <code>%rsp</code>）或为空，<code>scale</code> 只能为 1,2,4,8，且 <code>base</code> 和 <code>index</code> 必须为相同大小的寄存器</strong></p>
+$$
+    offset(base, index, scale) = base &#43; index * scale &#43; offset
+$$<p><strong>其中 <code>base</code> 必须为寄存器，<code>index</code> 必须为通用寄存器（不能为 <code>%rsp</code>）或为空，<code>scale</code> 只能为 1,2,4,8，且 <code>base</code> 和 <code>index</code> 必须为相同大小的寄存器</strong></p>
 <p>正是因为在这个取址运算中用到了乘法，所以常常使用 <code>lea</code> 来实现高效的乘法</p>
 <p>结构体和联合体访问与数组类似。不过结构体是不同数据类型的集合，并且需要考虑内存对齐，联合体所占字节为最大成员变量所占字节数</p>
 <h2 class="heading-element" id="gdb-使用技巧"><span>GDB 使用技巧</span>
@@ -724,5 +723,5 @@ disas /b //显示汇编源码和机器指令
     </dialog><div class="reading-progress-bar" style="inset-inline-start: 0;top: 0;--fi-bg-progress: #687b91;--fi-bg-progress-dark: #c8d3e1;"></div><div class="fixed-buttons"><button type="button" class="fixed-button back-to-top animate__faster hidden" aria-label="回到顶部"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button><button type="button" id="nav-drawer-button" class="fixed-button nav-drawer-button hidden" aria-label="导航" aria-controls="nav-dialog" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button></div><noscript>
     <div class="noscript-warning bg-danger text-white text-base font-bold fixed text-center inset-x-0 bottom-0 w-full z-fixed">该网站在启用 JavaScript 的情况下效果最佳。</div>
   </noscript>
-</div><link rel="stylesheet" href="/lib/cookieconsent/cookieconsent.min.css"><script src="/lib/autocomplete-js/index.production.js" defer></script><script src="/js/lib/fuse.min.js" defer></script><script src="/lib/cookieconsent/cookieconsent.min.js" defer></script><script src="/js/lib/cookieconsent.min.js" defer></script><script src="/lib/cell-tooltip/cell-tooltip.umd.js" defer></script><script src="/js/lib/table-sort.min.js" defer></script><script src="/js/config/cf597379c44e5539637202e2ca955017.min.js" defer></script><script src="/js/lib/file-tree.min.js" defer></script><script src="/js/main.min.js" defer></script><script src="/js/custom.min.js" defer></script></body>
+</div><link rel="stylesheet" href="/lib/cookieconsent/cookieconsent.min.css"><script src="/lib/autocomplete-js/index.production.js" defer></script><script src="/js/lib/fuse.min.js" defer></script><script src="/js/lib/mathjax.min.js" defer></script><script src="/lib/cookieconsent/cookieconsent.min.js" defer></script><script src="/js/lib/cookieconsent.min.js" defer></script><script src="/lib/cell-tooltip/cell-tooltip.umd.js" defer></script><script src="/js/lib/table-sort.min.js" defer></script><script src="/js/config/cf597379c44e5539637202e2ca955017.min.js" defer></script><script src="/js/lib/file-tree.min.js" defer></script><script src="/js/main.min.js" defer></script><script src="/js/custom.min.js" defer></script></body>
 </html>

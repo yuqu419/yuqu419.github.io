@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html itemscope itemtype="http://schema.org/WebPage" lang="zh-CN" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+    <title>Xv6 Lab Trap - yu419</title><meta name="author" content="yu419">
+<meta name="description" content=" Preface
+你掉进陷阱啦！
+— 2026/11/23
+"><meta name="robots" content="index, follow"><meta name="keywords" content='xv6'>
+	<meta itemprop="name" content="xv6 Lab Trap">
+	<meta itemprop="description" content="Preface
+你掉进陷阱啦！
+— 2026/11/23">
+	<meta itemprop="datePublished" content="2026-11-23T19:41:13+08:00">
+	<meta itemprop="dateModified" content="2026-11-23T19:41:13+08:00">
+	<meta itemprop="wordCount" content="2270">
+	<meta itemprop="keywords" content="Xv6"><meta property="og:url" content="https://yuqu419.github.io/posts/xv6-lab-trap/">
+	<meta property="og:site_name" content="yu419">
+	<meta property="og:title" content="xv6 Lab Trap">
+	<meta property="og:description" content="Preface
+你掉进陷阱啦！
+— 2026/11/23">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-11-23T19:41:13+08:00">
+		<meta property="article:modified_time" content="2026-11-23T19:41:13+08:00">
+		<meta property="article:tag" content="Xv6">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="xv6 Lab Trap">
+  <meta name="twitter:description" content="Preface
+你掉进陷阱啦！
+— 2026/11/23"><meta name="application-name" content="yu419">
+<meta name="apple-mobile-web-app-title" content="yu419"><meta name="theme-color" data-light="#f6f8fa" data-dark="#151b23" content="#f6f8fa"><meta name="msapplication-TileColor" content="#2d89ef"><link rel="icon" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#FF7359"><link rel="canonical" type="text/html" href="https://yuqu419.github.io/posts/xv6-lab-trap/" title="xv6 Lab Trap - yu419" /><link rel="prev" type="text/html" href="https://yuqu419.github.io/posts/xv6-lab-pagetable/" title="xv6 Lab Page Table" /><link rel="next" type="text/html" href="https://yuqu419.github.io/posts/algorithm-greedy/" title="算法学习 贪心算法" /><link rel="stylesheet" href="/css/unocss.min.css"><link rel="stylesheet" href="/css/main.min.css"><link rel="stylesheet" href="/css/pages/posts.min.css"><link rel="stylesheet" href="/css/custom.min.css"><link rel="preload" href="/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/lib/animate/animate.min.css"></noscript><link rel="preload" href="/js/main.min.js" as="script"><script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "BlogPosting",
+    "headline": "xv6 Lab Trap",
+    "inLanguage": "zh-CN",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https:\/\/yuqu419.github.io\/posts\/xv6-lab-trap\/"
+    },"genre": "posts","keywords": "xv6","wordcount":  2270 ,
+    "url": "https:\/\/yuqu419.github.io\/posts\/xv6-lab-trap\/","datePublished": "2026-11-23T19:41:13+08:00","dateModified": "2026-11-23T19:41:13+08:00","publisher": {
+      "@type": "Organization",
+      "name": ""},"author": {
+        "@type": "Person",
+        "name": "yu419"
+      },"description": ""
+  }
+  </script><script src="/js/head.min.js"></script></head>
+  <body data-instant-intensity="viewport" data-header-desktop="sticky" data-header-mobile="auto"><div class="wrapper" data-page-style="normal"><header class="desktop animate__faster is-blur" id="header-desktop">
+  <div class="header-wrapper">
+    <div class="header-title">
+      <a href="/" title="yu419" class="header-title-link"><img class="logo" loading="lazy" src='/images/avatar.jpg' alt="yu419" height="32" width="32" decoding="async"><span class="header-title-text">yu419</span></a><span class="header-subtitle"></span></div>
+    <nav class="nav-main" aria-label="主菜单">
+      <ul class="menu"><li class="menu-item">
+            <a class="menu-link" href="/archives/">Blogs</a></li><li class="menu-item">
+            <a class="menu-link" href="/categories/">Categories</a></li><li class="menu-item">
+            <a class="menu-link" href="/about/">About</a></li><li class="menu-item github-link">
+            <a class="menu-link" href="https://github.com/yuqu419" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github fa-sm" aria-hidden="true"></i> GitHub</a></li></ul>
+    </nav><nav class="nav-system" aria-label="站点功能">
+      <ul class="menu"><li class="menu-item delimiter"></li><li class="menu-item search">
+            <button type="button" class="search-trigger desktop" aria-label="搜索" title="搜索">
+              <i class="fa-solid fa-search" aria-hidden="true"></i>
+              搜索
+              <kbd></kbd>
+            </button>
+          </li>
+          <li class="menu-item delimiter"></li><li class="menu-item theme-switch-item">
+          <button type="button" class="theme-switch" aria-label="切换主题" title="切换主题"><i class="fa-solid fa-adjust" aria-hidden="true"></i></button>
+        </li></ul>
+    </nav>
+  </div>
+</header><header class="mobile animate__faster is-blur" id="header-mobile">
+  <div class="header-container">
+    <div class="header-wrapper">
+      <div class="header-title">
+        <a href="/" title="yu419" class="header-title-link"><img class="logo" loading="lazy" src='/images/avatar.jpg' alt="yu419" height="26" width="26" decoding="async"><span class="header-title-text">yu419</span></a><span class="header-subtitle"></span></div><button type="button" class="search-trigger mobile" aria-label="搜索"><i class="fa-solid fa-search" aria-hidden="true"></i></button><button type="button" class="theme-switch" aria-label="切换主题"><i class="fa-solid fa-adjust" aria-hidden="true"></i></button>
+      <button type="button" class="menu-toggle" id="menu-toggle-mobile" aria-controls="menu-mobile" aria-expanded="false" aria-labelledby="menu-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav>
+      <ul class="menu" id="menu-mobile"><li class="menu-item"><a class="menu-link" href="/archives/">Blogs</a></li><li class="menu-item"><a class="menu-link" href="/categories/">Categories</a></li><li class="menu-item"><a class="menu-link" href="/about/">About</a></li><li class="menu-item github-link"><a class="menu-link" href="https://github.com/yuqu419" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github fa-sm" aria-hidden="true"></i> GitHub</a></li><li class="menu-item menu-system"></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="fi-container"><aside class="aside-collection animate__animated animate__fadeIn animate__faster" aria-label="合集"></aside><article class="page single">
+    <div class="header"><h1 class="single-title animate__animated animate__flipInX"><span>Xv6 Lab Trap</span>
+      </h1><p class="single-subtitle animate__animated animate__fadeIn">why trap?</p></div><div class="post-meta">
+      <div class="post-meta-line"><span class="post-author"><a href="/authors/yu419/" title="作者" rel="author" class="author"><img class="avatar" src='/images/avatar.jpg' srcset="/images/avatar_hu_5680c922ed33d300.webp 16w, /images/avatar_hu_3fec0ae5e32c8e7.webp 24w, /images/avatar_hu_27c9b5f0ac78c7e1.webp 32w" alt="yu419" height="16" width="16">&nbsp;yu419</a></span><span class="post-included-in">&nbsp;收录于 <a href="/categories/%E5%AD%A6%E4%B9%A0/" class="post-category" title="分类 - 学习"><i class="fa-regular fa-folder" aria-hidden="true"></i> 学习</a> 和 <a href="/collections/xv6/" class="post-collection" title="合集 - Xv6"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Xv6</a></span></div>
+      <div class="post-meta-line"><span title="发布于 2026-11-23 19:41:13"><i class="fa-solid fa-calendar-days me-1" aria-hidden="true"></i><time datetime="2026-11-23">2026-11-23</time></span>&nbsp;<span title="2270 字"><i class="fa-solid fa-pencil me-1" aria-hidden="true"></i>2270 字</span>&nbsp;<span><i class="fa-regular fa-clock me-1" aria-hidden="true"></i>预计阅读 5 分钟</span>&nbsp;</div>
+    </div><div class="details toc" id="toc-static" data-kept="false">
+        <div class="details-summary toc-title">
+          <span>目录</span>
+          <span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></span>
+        </div>
+        <div class="details-content toc-content" id="toc-content-static"></div>
+      </div><template data-toc><nav id="TableOfContents">
+  <ul>
+    <li><a href="#risc-v">RISC-V</a>
+      <ul>
+        <li><a href="#寄存器">寄存器</a></li>
+        <li><a href="#函数调用">函数调用</a></li>
+      </ul>
+    </li>
+    <li><a href="#backtrace">Backtrace</a></li>
+    <li><a href="#alarm">alarm</a>
+      <ul>
+        <li><a href="#时钟机制">时钟机制</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></template><div class="content" id="content"><div style="max-width: 620px; margin: 56px auto; font-family: 'Noto Serif SC','Songti SC',Georgia,serif; color: light-dark(#2b2b2b, #d1d5db); line-height: 2;">
+<p style="font-size: 11px; letter-spacing: .5em; text-transform: uppercase; color: light-dark(#888, #9aa3b2); margin: 0 0 24px;">Preface</p>
+<div style="width: 36px; height: 1px; background: light-dark(#111, #e1e6ed); margin-bottom: 34px;"></div>
+<p style="font-size: 15px; text-align: justify; text-justify: inter-ideograph; margin: 0 0 18px;">
+<p>你掉进陷阱啦！</p>
+</p>
+<p style="font-size: 13px; color: light-dark(#888, #9aa3b2); letter-spacing: .1em; text-align: right; margin: 40px 0 0;">— 2026/11/23</p>
+</div>
+<h2 class="heading-element" id="risc-v"><span>RISC-V</span>
+  <a href="#risc-v" class="heading-mark"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a>
+</h2><p>在学习 RISC-V，我会将其与 x86 进行对比学习</p>
+<h3 class="heading-element" id="寄存器"><span>寄存器</span>
+  <a href="#%e5%af%84%e5%ad%98%e5%99%a8" class="heading-mark"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a>
+</h3><p>RISC-V 有 32 个通用寄存器
+分别是</p>
+<div class="table-wrapper">
+  <table data-sortable><thead>
+        <tr>
+            <th style="text-align: center">zero</th>
+            <th style="text-align: center">ra</th>
+            <th style="text-align: center">sp</th>
+            <th style="text-align: center">s0</th>
+            <th style="text-align: center">t0~t6</th>
+            <th style="text-align: center">a0 ~ a7</th>
+            <th style="text-align: center">s1 ~ s11</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="text-align: center">硬接线为 0</td>
+            <td style="text-align: center">返回地址</td>
+            <td style="text-align: center">栈指针</td>
+            <td style="text-align: center">帧指针</td>
+            <td style="text-align: center">临时寄存器</td>
+            <td style="text-align: center">存放参数和返回值</td>
+            <td style="text-align: center">保存寄存器</td>
+        </tr>
+    </tbody>
+  </table>
+</div><div class="table-wrapper">
+  <table data-sortable><thead>
+        <tr>
+            <th style="text-align: center">调用者保存寄存器</th>
+            <th style="text-align: center">被调用者保存寄存器</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="text-align: center">ra,t0~t6</td>
+            <td style="text-align: center">sp,s0,s1~s11</td>
+        </tr>
+    </tbody>
+  </table>
+</div><p>而 x86 中有 16 个通用寄存器</p>
+<div class="table-wrapper">
+  <table data-sortable><thead>
+        <tr>
+            <th style="text-align: center">rax</th>
+            <th style="text-align: center">rbx</th>
+            <th style="text-align: center">rdx</th>
+            <th style="text-align: center">rcx</th>
+            <th style="text-align: center">rsp</th>
+            <th style="text-align: center">rbp</th>
+            <th style="text-align: center">rdi</th>
+            <th style="text-align: center">rsi</th>
+            <th style="text-align: center">r8~r15</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="text-align: center">存放返回值</td>
+            <td style="text-align: center">常用作基址</td>
+            <td style="text-align: center">参数 3</td>
+            <td style="text-align: center">参数 4</td>
+            <td style="text-align: center">栈指针</td>
+            <td style="text-align: center">帧指针</td>
+            <td style="text-align: center">参数 1</td>
+            <td style="text-align: center">参数 2</td>
+            <td style="text-align: center">r8 和 r9 作为参数 5 和参数 6</td>
+        </tr>
+    </tbody>
+  </table>
+</div><div class="table-wrapper">
+  <table data-sortable><thead>
+        <tr>
+            <th style="text-align: center">调用者保存寄存器</th>
+            <th style="text-align: center">被调用者保存寄存器</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="text-align: center">rax,rdx,rcx,rdi,rsi,r8,r9,r10,r11</td>
+            <td style="text-align: center">rbx,rbp,r12~r15</td>
+        </tr>
+    </tbody>
+  </table>
+</div><h3 class="heading-element" id="函数调用"><span>函数调用</span>
+  <a href="#%e5%87%bd%e6%95%b0%e8%b0%83%e7%94%a8" class="heading-mark"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a>
+</h3><p>函数调用使用 <code>call</code> 伪指令，之所以是伪指令，是因为实际上 <code>call func</code> 会展开为</p>
+<div class="code-block highlight line-nos-hidden" data-mode="classic" data-copyable="true"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#a6e22e">auipc</span> <span style="color:#66d9ef">ra</span>, %pcrel_hi(<span style="color:#66d9ef">func</span>)
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">jalr</span>  <span style="color:#66d9ef">ra</span>, %pcrel_lo(<span style="color:#66d9ef">func</span>)(<span style="color:#66d9ef">ra</span>)</span></span></code></pre></div><p>实际上做的事情就是</p>
+<ol>
+<li>将当前指令下一条指令的地址写入 <code>ra</code></li>
+<li>将目标地址写入 <code>pc</code></li>
+</ol>
+<p>这与 x86 的一个显著区别就是在 x86 中返回地址是要压栈的，而这里是把返回地址放入 <code>ra</code> 寄存器中</p>
+<p>进入被调用函数之后，也就是函数序言</p>
+<div class="code-block highlight line-nos-hidden" data-mode="classic" data-copyable="true"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>    <span style="color:#a6e22e">addi</span> <span style="color:#66d9ef">sp</span>, <span style="color:#66d9ef">sp</span>, -<span style="color:#ae81ff">16</span>      
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">sd</span>   <span style="color:#66d9ef">ra</span>, -<span style="color:#ae81ff">8</span>(<span style="color:#66d9ef">sp</span>)       
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">sd</span>   <span style="color:#66d9ef">s0</span>, -<span style="color:#ae81ff">16</span>(<span style="color:#66d9ef">sp</span>)      
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">addi</span> <span style="color:#66d9ef">s0</span>, <span style="color:#66d9ef">sp</span>, <span style="color:#ae81ff">16</span>       </span></span></code></pre></div><p>所做的事情也就是</p>
+<ol>
+<li>分配栈空间，也就是栈指针向下移动（记得 16 字节对齐）</li>
+<li>将返回地址压栈</li>
+<li>保存帧指针</li>
+<li>保存被调用寄存器在栈内</li>
+</ol>
+<p>可以看出，帧指针是相对于返回地址是在低地址的，这一点与 x86 一致，不过 risc-v 中，返回地址压栈是手动的</p>
+<p>在函数尾声中</p>
+<div class="code-block highlight line-nos-hidden" data-mode="classic" data-copyable="true"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>    <span style="color:#a6e22e">lw</span>   <span style="color:#66d9ef">ra</span>, <span style="color:#ae81ff">28</span>(<span style="color:#66d9ef">sp</span>)        
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">lw</span>   <span style="color:#66d9ef">s0</span>, <span style="color:#ae81ff">24</span>(<span style="color:#66d9ef">sp</span>)        
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">lw</span>   <span style="color:#66d9ef">s1</span>, <span style="color:#ae81ff">20</span>(<span style="color:#66d9ef">sp</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">lw</span>   <span style="color:#66d9ef">s2</span>, <span style="color:#ae81ff">16</span>(<span style="color:#66d9ef">sp</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">addi</span> <span style="color:#66d9ef">sp</span>, <span style="color:#66d9ef">sp</span>, <span style="color:#ae81ff">32</span>      
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">ret</span>       </span></span></code></pre></div><ol>
+<li>恢复返回地址</li>
+<li>恢复被调用保存寄存器</li>
+<li>释放帧指针</li>
+<li>释放栈帧</li>
+</ol>
+<h2 class="heading-element" id="backtrace"><span>Backtrace</span>
+  <a href="#backtrace" class="heading-mark"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a>
+</h2><div style="padding: 40px 20px; border-radius: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 800px; margin: 0 auto; color: #fff; box-sizing: border-box;">
+  <h3 style="text-align: center; margin-top: 0; margin-bottom: 35px; font-weight: 600; font-size: 22px; color: #fff; letter-spacing: 1px;">xv6 栈帧布局 (Stack Frame)</h3>
+  <div style="display: flex; max-width: 650px; margin: 0 auto; gap: 15px;">
+    <!-- 左侧地址标签 -->
+    <div style="display: flex; flex-direction: column; justify-content: space-between; text-align: right; color: #888; font-size: 13px; padding: 15px 0; width: 70px; line-height: 1.5;">
+      <div>高地址<br>(High)</div>
+      <div style="padding-top: 120px;">...</div>
+      <div>低地址<br>(sp)</div>
+    </div>
+    <!-- 右侧栈帧结构 -->
+    <div style="flex: 1; border: 1px solid #444; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;">
+      <!-- Caller's Frame -->
+      <div style="background-color: #2c2d35; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444;">
+        <span style="color: #a0a0a0; font-weight: 500;">Caller's Frame</span>
+        <span style="color: #777; font-size: 14px;">调用者栈帧</span>
+      </div>
+      <div style="background-color: #3a2228; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444;">
+        <span style="color: #f28b82; font-weight: 500;">ra (Return Address)</span>
+        <span style="color: #d69ca0; font-size: 14px;">返回地址</span>
+      </div>
+      <!-- 前一个帧指针 (fp) -->
+      <div style="background-color: #302a42; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444;">
+        <span style="color: #c58af9; font-weight: 500;">fp (Frame Pointer)</span>
+        <span style="color: #a99cc9; font-size: 14px;">前一个帧指针</span>
+      </div>
+      <!-- 保存的寄存器 -->
+      <div style="background-color: #33301f; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444;">
+        <span style="color: #fdd663; font-weight: 500;">s0-s11 (Saved Regs)</span>
+        <span style="color: #d4b95e; font-size: 14px;">保存的寄存器</span>
+      </div>
+      <!-- 局部变量 -->
+      <div style="background-color: #233622; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444;">
+        <span style="color: #81c995; font-weight: 500;">Local Variables</span>
+        <span style="color: #6da07a; font-size: 14px;">局部变量</span>
+      </div>
+      <!-- Callee's Frame (未分配/向下增长) -->
+      <div style="background: repeating-linear-gradient(45deg, #2c2d35, #2c2d35 10px, #3a3b45 10px, #3a3b45 20px); padding: 18px 20px; display: flex; justify-content: space-between; align-items: center;">
+        <span style="color: #aaa; font-weight: 500;">Callee's Frame</span>
+        <span style="color: #888; font-size: 14px;">被调用者栈帧 (向下增长)</span>
+      </div>
+    </div>
+  </div>
+  <!-- 底部注释 -->
+  <div style="color: #666; font-size: 13px; margin-top: 35px; text-align: center; border-top: 1px solid #333; padding-top: 15px;">
+    * 各段高度仅为示意，实际依赖架构（如 RISC-V）的对齐要求。
+  </div>
+</div>
+<p>在函数序言之后，<code>s0</code> 中存放就是函数栈帧底部的地址，往下 8 个字节就是返回地址，再往下 8 个字节就是上一个函数栈帧底部的地址，所以说，我们总可以通过当前函数帧指针找到上一个函数的帧指针，这就类似于链表。</p>
+<p>那我们如何确定栈帧形成的链表已经结束了呢？</p>
+<p>在内核分配内核栈时，应该遵循页对齐的，也就是说，如果在同一个内核栈的函数栈帧，它们帧指针应该是在同一页的</p>
+<div class="code-block highlight line-nos-hidden" data-mode="classic" data-copyable="true"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C" data-lang="C"><span style="display:flex;"><span><span style="color:#75715e">#define PGROUNDDOWN(a) (((a)) &amp; ~(PGSIZE - 1))</span></span></span></code></pre></div><p><code>riscv.h</code> 提供了这样一个 <code>PGROUNDDOWN</code> 宏，它的作用是截取地址的前 52 位，如果地址前 52 位相同，那么它们就在同一页</p>
+<div style="padding:12px 16px;margin:10px 0;border:1px solid rgba(148,163,184,.3);border-left:4px solid #1d6fd0;border-radius:10px;background:rgba(29,111,208,.05);"><div style="font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:#1d6fd0;margin-bottom:6px;">ℹ Note</div><div style="font-size:14px;line-height:1.7;">
+可能有人会有疑问，如果内核栈大小超过1页了，怎么办呢？其实在xv6中，内核栈的大小就刚好是一页，所以不会出现这个问题
+<div>
+在Linux上，backtrace的实现并不是靠帧指针，而是会有一张专门的表来存放调用链的元数据
+</div>
+</div></div>
+<p>在实际写 backtrace 的过程中，打印地址可能会对结果一脸茫然，这里可以大致了解一下不同区域的范围</p>
+<p>在内核虚拟地址空间中，最大地址为 <strong>0x4000000000</strong> 最上方是 <strong>Trampoline</strong>，然后是多个 <strong>kernel stack</strong> 和 <strong>guard page</strong>，这些都不是直接映射的</p>
+<p>其次是在<strong>PHYSTOP</strong>与<strong>KERNBASE</strong>之间的区域，这部分内存用于保存内核数据（也就是全局变量和静态变量）和代码段。这些内存都是直接映射的</p>
+<div style="padding:12px 16px;margin:10px 0;border:1px solid rgba(148,163,184,.3);border-left:4px solid #1d6fd0;border-radius:10px;background:rgba(29,111,208,.05);"><div style="font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:#1d6fd0;margin-bottom:6px;">ℹ Note</div><div style="font-size:14px;line-height:1.7;">
+<code>PHYSTOP</code>是指的是Physical Stop，表示这是物理内存的结束地址，KERNBASE = 0x80000000 , PHYSTOP = 0x88000000,这中间夹着128MB的内存大小
+</div></div>
+<p>最后一部分是 0x0~0x80000000，这一步分都是驱动，也是采取直接映射的</p>
+<h2 class="heading-element" id="alarm"><span>alarm</span>
+  <a href="#alarm" class="heading-mark"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a>
+</h2><p>这题首先我们要弄懂我们要做什么</p>
+<p>简单来说，需要完成两个系统调用 <code>sigalarm</code> 和 <code>sigreturn</code></p>
+<p>它们的用户层接口分别是</p>
+<div class="code-block highlight line-nos-hidden" data-mode="classic" data-copyable="true"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C" data-lang="C"><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">sigalarm</span>(<span style="color:#66d9ef">int</span> interval, <span style="color:#66d9ef">void</span> (<span style="color:#f92672">*</span>handler)());
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">sigreturn</span>(<span style="color:#66d9ef">void</span>);</span></span></code></pre></div><p><code>sigalarm</code> 接收两个参数，作用是每过 <code>interval</code> 个 tick 后，就调用一次 <code>handler</code></p>
+<h3 class="heading-element" id="时钟机制"><span>时钟机制</span>
+  <a href="#%e6%97%b6%e9%92%9f%e6%9c%ba%e5%88%b6" class="heading-mark"><svg class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a>
+</h3><p>在 risc-v 中，有一个 <code>time</code> 寄存器，是一个由硬件管理不断自增的计时器，而 xv6 提供了 <code>r_time</code> 接口来获取其值</p>
+<p><code>time</code> 寄存器自增的单位是<strong>cycle</strong>，1s = 1000000 cycles,<code>time</code> 的自增是由硬件控制的，软件无法干预，也不用干预</p>
+<p>而本实验中的 <code>ticks</code> 是一个全局变量，它有内核进行维护，其维护的主要函数是 <code>clockintr</code></p>
+<div class="code-block highlight line-nos-hidden" data-mode="classic" data-copyable="true"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C" data-lang="C"><span style="display:flex;"><span><span style="color:#66d9ef">void</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">clockintr</span>()
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">cpuid</span>() <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">acquire</span>(<span style="color:#f92672">&amp;</span>tickslock);
+</span></span><span style="display:flex;"><span>        ticks<span style="color:#f92672">++</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">wakeup</span>(<span style="color:#f92672">&amp;</span>ticks);
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">release</span>(<span style="color:#f92672">&amp;</span>tickslock);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">w_stimecmp</span>(<span style="color:#a6e22e">r_time</span>() <span style="color:#f92672">+</span> <span style="color:#ae81ff">1000000</span>);
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></div><p>由于可能有多核 CPU，只让 <code>cpu0</code> 对 <code>ticks</code> 的值进行更新，这段代码的重点在于</p>
+<div class="code-block highlight line-nos-hidden" data-mode="classic" data-copyable="true"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C" data-lang="C"><span style="display:flex;"><span><span style="color:#a6e22e">w_stimecmp</span>(<span style="color:#a6e22e">r_time</span>() <span style="color:#f92672">+</span> <span style="color:#ae81ff">1000000</span>);</span></span></code></pre></div><p>原理是 cpu 中还有个寄存器 <code>stimecmp</code>，<code>w_stimecmp</code> 表示将 <code>stimecmp</code> 修改为 <code>当前cycles + 1000000</code></p>
+<p>每次 <code>time</code> 寄存器自增时，都会于 <code>stimecmp</code> 寄存器内的值进行比较，如果相等，则会触发一次时钟中断，每次触发时钟中断都会调用 <code>clockintr</code> 函数，更新 <code>ticks</code> 和 <code>stimecmp</code></p>
+<p>可以看出，每次更新 <code>ticks</code> 的间隔为 <code>1000000cycles</code>，也就是说</p>
+<p>$$</p>
+<p>0.1 s = 1 tick = 1000000 cycles</p>
+<p>$$</p>
+<hr>
+<p>回到 <code>sigalarm</code>，每过 <code>interval</code> 个 ticks，我们就需要调用 <code>handler</code>。考虑到需要检测 <code>ticks</code>，所以需要把检测和调用 <code>handler</code> 的代码放在时钟中断的相关逻辑中。最重要也是最困难的是如何安全的调用 <code>handler</code></p>
+<p>考虑相关需求</p>
+<ol>
+<li>
+<p>在调用 <code>handler</code> 前后，我们需要保证在用户态的上下文不改变，也就是说在发生 alarm，调用 <code>handler</code> 之后，原代码继续执行</p>
+</li>
+<li>
+<p>在 <code>handler</code> 结束之前，不能再次调用 <code>handler</code>，所以我们需要一个变量维护 <code>handler</code> 调用状态</p>
+</li>
+<li>
+<p>每次 <code>handler</code> 结束后，会调用 <code>sigreturn</code> 为返回到原位置做准备</p>
+</li>
+</ol>
+<p>看起来有点困难，实际上一点也不简单，先梳理一下常见的坑</p>
+<ol>
+<li>在获得 <code>handler</code> 的用户虚拟地址后，通过 <code>walkaddr</code> 得到物理地址进行调用</li>
+</ol>
+<div style="padding:12px 16px;margin:10px 0;border:1px solid rgba(148,163,184,.3);border-left:4px solid #1d6fd0;border-radius:10px;background:rgba(29,111,208,.05);"><div style="font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:#1d6fd0;margin-bottom:6px;">解决方法</div><div style="font-size:14px;line-height:1.7;">
+这是函数指针于变量指针一个很大的区别，变量我们获得其物理地址之后直接访问就可以了，但函数指令却不行，因为缺少函数执行的上下文。所以如果要执行<code>handler</code>，我们还是需要回到用户虚拟空间进行执行，方法也是很简单的，那就是改变当前<code>proc</code>的<code>trapframe</code>的<code>epc</code>字段为<code>handler</code>的用户虚拟地址
+</div></div>
+<ol start="2">
+<li>忽略 <code>sigreturn</code> 的返回值</li>
+</ol>
+<div style="padding:12px 16px;margin:10px 0;border:1px solid rgba(148,163,184,.3);border-left:4px solid #1d6fd0;border-radius:10px;background:rgba(29,111,208,.05);"><div style="font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:#1d6fd0;margin-bottom:6px;">解决方法</div><div style="font-size:14px;line-height:1.7;">
+这里就涉及到了一个很重要的点:系统调用在内核层面的封装函数一定有是以<code>uint64</code>为返回值且不含参数的，在<code>syscall</code>分发函数中，会将封装函数的返回值赋值给<code>trapframe</code>的<code>a0</code>寄存器，作为用户层系统调用的返回值，假设在实际实现为<code>void</code>，那么最后在赋给a0的值就是垃圾值了，所以一定要返回原本存的a0
+</div></div>
+<p>在实现的过程中我们需要在 <code>struct proc</code> 中增加一些字段，并且记得在 <code>allocproc</code> 中初始化。在对每个进程都需要做一些处理时，逻辑应写在 <code>allocproc</code> 函数，而不是 <code>kfork</code> 函数，因为第一个进程不是通过 <code>kfork</code> 创建，但需要经过 <code>allocproc</code> 函数</p>
+</div><div class="post-footer" id="post-footer">
+  <div class="post-info">
+    <div class="post-info-line">
+      <div class="post-info-mod"><span title="更新于 2026-11-23 19:41:13">更新于 2026-11-23&nbsp;</span>
+      </div><div class="post-info-license">
+            <span><a rel="license external nofollow noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a></span>
+          </div></div>
+    <div class="post-info-line">
+      <div class="post-info-md"></div><div class="post-info-share">
+          <span></span>
+        </div></div>
+  </div>
+
+  <div class="post-info-more">
+    <section class="post-tags"><i class="fa-solid fa-tags me-1" aria-hidden="true"></i><a href="/tags/xv6/" class="post-tag" title="标签 - Xv6">Xv6</a></section>
+    <section class="post-actions"><span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>
+      <span class="separator" aria-hidden="true"></span>
+      <span><a href="/">主页</a></span>
+    </section>
+  </div><div class="post-nav"><a href="/posts/xv6-lab-pagetable/" class="post-nav-item" rel="prev" title="Xv6 Lab Page Table"><i class="fa-solid fa-angle-left" aria-hidden="true"></i>Xv6 Lab Page Table</a><a href="/posts/algorithm-greedy/" class="post-nav-item" rel="next" title="算法学习 贪心算法">算法学习 贪心算法<i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></div>
+</div>
+</article><aside class="toc animate__animated animate__fadeIn animate__faster" id="toc-auto" aria-label="目录"><h2 class="toc-title">
+      <span>目录<i class="toc-icon fa-solid fa-angle-down ms-1" aria-hidden="true"></i></span>
+      <button type="button" class="toc-print-btn" onclick="event.stopPropagation(); window.print()" aria-label="打印"><i class="fa-solid fa-print" aria-hidden="true"></i></button>
+    </h2>
+    <div class="toc-content" id="toc-content-auto"></div></aside></main><footer class="footer">
+  <div class="footer-container"><div class="footer-bottom"><div class="footer-legal"><div class="footer-line copyright" itemscope itemtype="http://schema.org/CreativeWork"><i class="fa-regular fa-copyright" aria-hidden="true"></i>
+                  <span itemprop="copyrightYear">2024 - 2026</span><span class="author" itemprop="copyrightHolder">
+                    <a href="/authors/yu419/">yu419</a></span></div></div><div class="footer-tech"><div class="footer-line powered">由 <a href="https://github.com/gohugoio/hugo?v=0.170.1" target="_blank" rel="external nofollow noopener noreferrer" title="Hugo 0.170.1">Hugo</a> 与 <a href="https://github.com/hugo-fixit/FixIt?v=v1.0.0-rc.1" target="_blank" rel="external" title="FixIt v1.0.0-rc.1">FixIt</a> 驱动
+              </div></div></div></div>
+</footer>
+</div><div class="widgets"><div id="mask"></div><dialog id="nav-dialog" aria-labelledby="nav-dialog-title" closedby="any">
+    <button type="button" class="nav-close-btn" aria-label="Close 导航"><i class="fa-solid fa-xmark fa-lg" aria-hidden="true"></i></button>
+    <div class="toc">
+      <h2 class="toc-title" id="nav-dialog-title">导航</h2><div class="toc-content" id="toc-content-drawer"></div></div>
+  </dialog><dialog id="search-dialog" class="search-dialog" aria-label="搜索" closedby="any">
+      <div class="search-modal">
+        <div class="search-modal-header">
+          <span class="search-delimiter"></span>
+          <button type="button" class="search-close-btn" aria-label="Close Search Dialog"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <div class="search-source-footer">
+          <div class="search-shortcuts">
+            <span class="search-shortcut">
+              <kbd><i class="lucide-arrow-up" aria-hidden="true"></i></kbd>
+              <kbd><i class="lucide-arrow-down" aria-hidden="true"></i></kbd>
+              切换
+            </span>
+            <span class="search-shortcut">
+              <kbd><i class="lucide-corner-down-left" aria-hidden="true"></i></kbd>
+              选择
+            </span>
+            <span class="search-shortcut">
+              <kbd>ESC</kbd>
+              关闭
+            </span>
+          </div><span class="search-engine">搜索引擎 <a href="https://fusejs.io/" target="_blank" rel="external nofollow noopener noreferrer">Fuse.js</a></span></div>
+      </div>
+    </dialog><div class="reading-progress-bar" style="inset-inline-start: 0;top: 0;--fi-bg-progress: #687b91;--fi-bg-progress-dark: #c8d3e1;"></div><div class="fixed-buttons"><button type="button" class="fixed-button back-to-top animate__faster hidden" aria-label="回到顶部"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button><button type="button" id="nav-drawer-button" class="fixed-button nav-drawer-button hidden" aria-label="导航" aria-controls="nav-dialog" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button></div><noscript>
+    <div class="noscript-warning bg-danger text-white text-base font-bold fixed text-center inset-x-0 bottom-0 w-full z-fixed">该网站在启用 JavaScript 的情况下效果最佳。</div>
+  </noscript>
+</div><link rel="stylesheet" href="/lib/cookieconsent/cookieconsent.min.css"><script src="/lib/autocomplete-js/index.production.js" defer></script><script src="/js/lib/fuse.min.js" defer></script><script src="/lib/cookieconsent/cookieconsent.min.js" defer></script><script src="/js/lib/cookieconsent.min.js" defer></script><script src="/lib/cell-tooltip/cell-tooltip.umd.js" defer></script><script src="/js/lib/table-sort.min.js" defer></script><script src="/js/config/8d287537e640069774172a259444245c.min.js" defer></script><script src="/js/lib/file-tree.min.js" defer></script><script src="/js/main.min.js" defer></script><script src="/js/custom.min.js" defer></script></body>
+</html>
