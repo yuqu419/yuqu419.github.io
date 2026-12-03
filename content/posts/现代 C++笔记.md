@@ -41,7 +41,6 @@ repost:
 
 </div>
 
-
 ## 类型系统和类型推导
 
 ### auto 与 decltype
@@ -624,11 +623,24 @@ template<
 
 可自定义 `Compare` 来变成小顶堆
 
+### 非拥有型视图数据
+
+#### **string_view**
+
+`std::string_view` 是 `std::basic_string_view<char>` 的类型别名
+`string_view` 本身不负责储存字符串，而是引用已有的字符序列
+
+#### **span**
+
+`std::span` 可理解为一个连续内存区域的视图
+
+同样不拥有数据。`span` 的优势在于用统一接口处理不同来源的连续内存数据，而不需要关心底层究竟是数组、array 还是 vector。
+
 ## STL 算法
 
 在使用 STL 容器时，要尽可能使用 STL 算法，毕竟，你大概不会比写标准库这群人厉害。
 
-1. 排序 **sort**
+### 排序 **sort**
 
 - 定义
 
@@ -645,6 +657,9 @@ void sort( RandomIt first, RandomIt last, Compare comp );
 可自定义排序规则，默认为升序
 
 - 迭代器要求必须为 `Random Access Iterator`
+
+如果想对 `list` 排序，可以使用 `list` 自生的成员函数 `list.sort()`
+
 - 时间复杂度 $O(nlogn)$
 
 `sort` 时不稳定排序，如需稳定排序，可使用 `std::stable_sort()`
@@ -653,11 +668,11 @@ void sort( RandomIt first, RandomIt last, Compare comp );
 
 `sort` 还有一个变体是 `std::nth_element(first,middle,last)`，作用是在 `[first,last)` 内保证 `middle` 对应的元素左边的元素都小于它，右边的元素都大于它，但两侧不保证有序，时间复杂度为 $O(n)$
 
-2. 查找 **find**
+### 查找 **find**
 
 `find` 是线性查找，时间复杂度为 $O(n)$
 
-`find_if` 是按照条件查找，时间复杂度同样为 $O(n)$
+`find_if` 和 `find_if_not` 是按照条件查找，时间复杂度同样为 $O(n)$
 
 `binary_search` 是二分查找，时间复杂度为 $O(log n)$，返回 `bool`
 
@@ -666,4 +681,217 @@ void sort( RandomIt first, RandomIt last, Compare comp );
 `lower_bound` 和 `upper_bound` 同样是二分查找，返回迭代器
 
 线性查找通常 `Input Iterator` 便可，但二分查找则需要 `Forward Iterator`
+
+### 修改
+
+`std::copy` 用于复制元素，注意：目标区间必须有足够的空间
+
+`std::move` 用于移动一个范围内的元素
+
+> 这里 `move` 是在 `<algorithm>` 下的，通常 `move` 是指在 `<utility>` 的用于转换右值引用的函数
+
+`std::transform` 用于对范围内的元素进行转换后插入，十分常用
+
+`replace` 用于替换特定值，`replace_if` 用于替换满足条件的特定值
+
+`remove` 和 `remove_if` **并不是用于移除元素**，而是把满足条件的元素移动到末尾，并返回新的逻辑末尾迭代器，通常需要配合 `erase` 完成移除
+
+`std::unique` 用于删除相邻重复元素，这个函数十分常用，用于去重。同样地，它也**不是直接移除重复元素**，而是将重复元素（相邻）的，移动在末尾，返回新的逻辑末尾迭代器，所以一般这么用
+
+```cpp
+std::sort(nums.begin(),nums.end()); //排序，保证重复元素相邻
+auto new_end = std::unique(nums.begin(),nums.end()); //把相邻相同元素移动末尾
+nums.erase(new_end,nums.end()); //把重复元素删了
+```
+
+### 数值计算
+
+数值计算算法一般在 `<numeric>` 下
+
+`std::accumulate` 用于求和，也可以自动义累计方式
+
+`std::iota` 用于按照递增顺序填充容器
+
+`std::inner_product` 用于计算两个向量的内积
+
+`std::partial_sum` 用于计算前缀和
+
+`std::adjacent_difference` 用于计算相邻元素差值
+
+在 C++20 引入了 `ranges` 可以让上面的算法写起来更加简洁
+
+```
+//sort
+std::ranges::sort(nums);
+//find
+std::ranges::find(nums,10);
+//transform
+auto result = nums
+    | std::views::transform([](int x) {
+          return x * x;
+      });
+```
+
+甚至还可以多个惰性操作组合 ~~（这么多语法糖要死呀）~~
+
+## Lambda 表达式
+
+完整语法
+
+```
+[capture](parameters) specifiers
+    -> return_type
+{
+    // function body
+}
+```
+
+`return_type` 可由编译器自行推导
+
+Lambda 表达式实际上是一种闭包类型，编译器会生成一个匿名类，并重载运算符 `operator()`
+
+#### 捕获机制
+
+在 `[capture]` 内可填写捕获的对象
+
+```cpp
+int a = 10;
+
+auto f = [a]() -> int{
+    return a;
+}
+auto g = [&a]() -> int{
+    return a;
+}
+
+a = 100;
+
+f(); //10
+g(); //100
+```
+
+但是 Lambda 捕获不会延长捕获对象的生命周期
+
+如果有许多变量需要捕获，可使用默认捕获
+
+|  语法   |           含义           |
+| :-----: | :----------------------: |
+|   []    |          不捕获          |
+|   [=]   |        默认值捕获        |
+|   [&]   |       默认引用捕获       |
+| [=，&x] | 默认值捕获，`x` 引用捕获 |
+|  [&,x]  | 默认引用捕获，`x` 值捕获 |
+
+默认情况下，值捕获的变量不允许修改，若要修改，需要在 `specifiers` 的位置添加 `mutable`
+
+初始化捕获，即允许 Lambda 表达式自己维护变量
+语法如下
+
+```cpp
+int x = 10;
+auto f = [y = x * 2](){
+    return y;
+}
+```
+
+Lambda 也可以使用泛型
+
+```cpp
+auto add = [](auto a,auto b){
+    return a + b;
+}
+```
+
+或者
+
+```cpp
+auto add = []<template T>(T a,T b){
+    return a + b;
+}
+```
+
+Lambda 的特性很多 ~~（哪个语法特性不多）~~，如可与 `static`，`constexpr` 和 `consteval` 结合等等
+
+## I/O
+
+### 文件流
+
+#### 文件输入 `ifstream`
+
+`std::ifstream` 是 `std::basic_ifstream<char>` 的类型别名
+
+`ifstream` 支持 RAII，不需要显式调用 close
+判断 `ifstream` 是否打开文件使用 `is_open()` 函数，检查是否可用使用 `if(!file){}`
+
+#### 文件输出 `ofstream`
+
+`ofstream` 默认的模式就是**trunc**，若希望追加内容
+
+```
+std::ofstream file("file.txt",std::ios::app);
+```
+
+`std::fstream` 同时支持读写
+
+#### 打开模式
+
+常用标志
+
+|       模式       |      含义      |
+| :--------------: | :------------: |
+|   std::ios::in   |      读取      |
+|  std::ios::out   |      写入      |
+|  std::ios::app   |  每次写入追加  |
+|  std::ios::ate   | 定位到文件末尾 |
+| std::ios::trunc  |      覆盖      |
+| std::ios::binary |   二进制模式   |
+
+这里要区分一下 `std::ios::app` 和 `std::ios::ate`
+
+- `std::ios::app` 是每次写入都追加到文件末尾
+- `std::ios::ate` 是打开时先定位到末尾，可使用 `seek` 定位到其他位置
+
+`std::ios::binary` 的作用是，当在文本模式下时，可能会对某些字符进行转换，当我们只希望得到原始内存数据时，即可使用 `std::ios::binary`
+
+### 文件读取
+
+文件读取有多种接口
+
+#### **operator >>** 格式化读取
+
+```cpp
+std::ifstream file("data.txt");
+
+int a;
+double b;
+std::string name;
+
+file >> a >> b >> name;
+```
+
+若 `data.txt` 内容为
+
+```txt
+123 3.15 hello
+```
+
+则读取结果为
+
+```
+a = 123;
+b = 3.15;
+name = "hello"
+```
+
+#### **getline** 单行读取
+
+以 `\n` 为分隔符读取，分割符不会被放入 `buf` 中
+
+#### **get** 读取字符
+
+`get` 不会跳过字符
+
+#### **read** 读取原始字节
+
+`read`设计用来读取原始字节
 
